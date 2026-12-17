@@ -15,7 +15,86 @@ defined( 'ABSPATH' ) || exit;
 final class Dashboard {
 
 	/**
-	 * Attribute totals by effective swatch type.
+	 * Options shown per attribute on the dashboard.
+	 */
+	const SAMPLES = 24;
+
+	/**
+	 * Global attributes with their first options, drawn the way customers see them.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function samples() {
+		$samples = array();
+		foreach ( wc_get_attribute_taxonomies() as $attribute ) {
+			$taxonomy = wc_attribute_taxonomy_name( $attribute->attribute_name );
+			$saved    = Attribute_Manager::get( (int) $attribute->attribute_id )['type'];
+			$type     = $saved ? $saved : Settings::get( 'default_type' );
+			$terms    = get_terms(
+				array(
+					'taxonomy'   => $taxonomy,
+					'hide_empty' => false,
+					'number'     => self::SAMPLES,
+				)
+			);
+			$items    = array();
+			foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
+				$data    = Term_Meta::get( $term->term_id );
+				$items[] = array(
+					'name' => $data['label'] ? $data['label'] : $term->name,
+					'edit' => (string) get_edit_term_link( $term->term_id, $taxonomy, 'product' ),
+				) + ( in_array( $type, array( 'color', 'image', 'image_text' ), true ) ? Swatch_Renderer::visual( $data, $type ) : array() );
+			}
+			$samples[] = array(
+				'label'   => $attribute->attribute_label,
+				'type'    => $type,
+				'default' => ! $saved,
+				'items'   => $items,
+				'total'   => (int) wp_count_terms(
+					array(
+						'taxonomy'   => $taxonomy,
+						'hide_empty' => false,
+					)
+				),
+				'edit'    => admin_url( 'edit.php?post_type=product&page=product_attributes&edit=' . (int) $attribute->attribute_id ),
+				'terms'   => admin_url( 'edit-tags.php?taxonomy=' . $taxonomy . '&post_type=product' ),
+			);
+		}
+		return $samples;
+	}
+
+	/**
+	 * Products that replace parts of the global design.
+	 *
+	 * @return array<int,string[]> Product ID => setting labels.
+	 */
+	public static function own_design() {
+		$found = array();
+		// ponytail: lists the 50 newest; add paging if a shop ever styles more products by hand.
+		$ids = get_posts(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => 'any',
+				'posts_per_page' => 50,
+				'fields'         => 'ids',
+				'meta_key'       => Product_Settings::KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Admin only.
+			)
+		);
+		foreach ( $ids as $id ) {
+			$saved = get_post_meta( $id, Product_Settings::KEY, true );
+			$own   = array();
+			foreach ( is_array( $saved ) ? array_merge( array( $saved ), array_values( $saved['attributes'] ?? array() ) ) : array() as $layer ) {
+				$own += Attribute_Manager::own_design( (array) $layer );
+			}
+			if ( $own ) {
+				$found[ $id ] = $own;
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * Attribute totals by effective swatch type. "configured" counts attributes with a type of their own.
 	 *
 	 * @return array<string,int>
 	 */
@@ -25,8 +104,8 @@ final class Dashboard {
 			$type = Attribute_Manager::get( (int) $attribute->attribute_id )['type'];
 			if ( '' !== $type ) {
 				++$counts['configured'];
-				++$counts[ $type ];
 			}
+			++$counts[ $type ? $type : Settings::get( 'default_type' ) ];
 		}
 		return $counts;
 	}

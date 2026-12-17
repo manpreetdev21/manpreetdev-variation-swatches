@@ -399,6 +399,7 @@ final class Settings {
 			),
 			'normal'   => array(
 				'title'  => __( 'State: normal', 'manpreetdev-variation-swatches' ),
+				'desc'   => __( 'Color and image swatches show the background in the gap behind them. Text colors apply to labels, framed radio buttons and image + text.', 'manpreetdev-variation-swatches' ),
 				'fields' => self::state( 'normal', array( '#ffffff', '#1f2937', '#8b93a1' ) ),
 			),
 			'hover'    => array(

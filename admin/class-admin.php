@@ -123,6 +123,11 @@ final class Admin {
 			'mdvs-admin',
 			'MDVS_ADMIN',
 			array(
+				'index'        => $is_page ? self::search_index() : array(),
+				/* translators: 1: setting name, 2: color code. */
+				'colorValue'   => __( '%1$s: %2$s', 'manpreetdev-variation-swatches' ),
+				'noColor'      => __( 'None', 'manpreetdev-variation-swatches' ),
+				'copied'       => __( 'Copied', 'manpreetdev-variation-swatches' ),
 				'chooseImage'  => __( 'Choose a swatch image', 'manpreetdev-variation-swatches' ),
 				'useImage'     => __( 'Use this image', 'manpreetdev-variation-swatches' ),
 				'remove'       => __( 'Remove', 'manpreetdev-variation-swatches' ),
@@ -131,6 +136,79 @@ final class Admin {
 				'saveFirst'    => __( 'Attributes changed. Update the product to see them here.', 'manpreetdev-variation-swatches' ),
 			)
 		);
+	}
+
+	/**
+	 * Every setting with its place, for the settings search.
+	 *
+	 * @return array<int,array{0:string,1:string,2:string}> Label, location and URL.
+	 */
+	private static function search_index() {
+		$index = array();
+		foreach ( Settings::schema() as $tab => $screen ) {
+			foreach ( $screen['sections'] as $section ) {
+				foreach ( $section['fields'] as $key => $field ) {
+					$index[] = array( $field['label'], $screen['title'] . ' › ' . $section['title'], self::url( $tab ) . '#mdvs-' . $key . '-row' );
+				}
+			}
+		}
+		return $index;
+	}
+
+	/**
+	 * Dashicon of each tab.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function icons() {
+		return array(
+			'dashboard'     => 'dashboard',
+			'general'       => 'admin-settings',
+			'design'        => 'art',
+			'product'       => 'products',
+			'archive'       => 'grid-view',
+			'tooltip'       => 'testimonial',
+			'stock'         => 'archive',
+			'advanced'      => 'admin-generic',
+			'tools'         => 'admin-tools',
+			'documentation' => 'book',
+		);
+	}
+
+	/**
+	 * Print the navigation: search, tabs and the sections of the current tab.
+	 *
+	 * @param string $current Current tab.
+	 */
+	private static function navigation( $current ) {
+		?>
+		<div class="mdvs-rail">
+			<div class="mdvs-search" role="search">
+				<label class="screen-reader-text" for="mdvs-search"><?php esc_html_e( 'Find a setting', 'manpreetdev-variation-swatches' ); ?></label>
+				<input type="search" id="mdvs-search" placeholder="<?php esc_attr_e( 'Find a setting', 'manpreetdev-variation-swatches' ); ?>" autocomplete="off">
+				<div class="mdvs-results" hidden>
+					<ul></ul>
+					<p role="status"><?php esc_html_e( 'No setting matches. Try another word.', 'manpreetdev-variation-swatches' ); ?></p>
+				</div>
+			</div>
+			<nav class="mdvs-tabs" aria-label="<?php esc_attr_e( 'Variation Swatches sections', 'manpreetdev-variation-swatches' ); ?>">
+				<ul>
+					<?php foreach ( self::tabs() as $key => $title ) : ?>
+						<li>
+							<a class="mdvs-tab<?php echo $key === $current ? ' is-active' : ''; ?>" href="<?php echo esc_url( self::url( $key ) ); ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>><span class="dashicons dashicons-<?php echo esc_attr( self::icons()[ $key ] ); ?>" aria-hidden="true"></span><?php echo esc_html( $title ); ?></a>
+							<?php if ( $key === $current && count( Settings::schema()[ $key ]['sections'] ?? array() ) > 1 ) : ?>
+								<ul class="mdvs-sections">
+									<?php foreach ( Settings::schema()[ $key ]['sections'] as $id => $section ) : ?>
+										<li><a href="#mdvs-section-<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $section['title'] ); ?></a></li>
+									<?php endforeach; ?>
+								</ul>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+			</nav>
+		</div>
+		<?php
 	}
 
 	/**
@@ -157,6 +235,11 @@ final class Admin {
 					Settings::save( wp_unslash( $_POST['mdvs'] ), $tab ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized per field in Settings::save().
 				}
 				self::done( $tab, __( 'Settings saved.', 'manpreetdev-variation-swatches' ) );
+				break;
+
+			case 'inherit':
+				Attribute_Manager::use_global_design( isset( $_POST['attribute'] ) ? absint( $_POST['attribute'] ) : 0 );
+				self::done( 'design', __( 'The attribute now uses this design.', 'manpreetdev-variation-swatches' ) );
 				break;
 
 			case 'clear':
@@ -248,13 +331,10 @@ final class Admin {
 			printf( '<div class="notice notice-warning"><p>%s</p></div>', esc_html( sprintf( __( 'Another swatch plugin is active: %s. Both replace the same dropdowns, so deactivate one of them.', 'manpreetdev-variation-swatches' ), implode( ', ', Plugin::conflicts() ) ) ) );
 		}
 
-		echo '<nav class="mdvs-tabs" aria-label="' . esc_attr__( 'Variation Swatches sections', 'manpreetdev-variation-swatches' ) . '">';
-		foreach ( self::tabs() as $key => $title ) {
-			printf( '<a href="%s"%s>%s</a>', esc_url( self::url( $key ) ), $key === $tab ? ' class="is-active" aria-current="page"' : '', esc_html( $title ) );
-		}
-		echo '</nav>';
-
+		echo '<div class="mdvs-shell">';
+		self::navigation( $tab );
+		echo '<div class="mdvs-page"><h2 class="mdvs-title">' . esc_html( self::tabs()[ $tab ] ) . '</h2>';
 		require MDVS_PATH . 'admin/views/' . ( isset( Settings::schema()[ $tab ] ) ? 'settings' : $tab ) . '.php';
-		echo '</div>';
+		echo '</div></div></div>';
 	}
 }

@@ -77,8 +77,8 @@ final class Cart_Integration {
 		if ( did_action( 'woocommerce_blocks_loaded' ) ) {
 			self::store_api();
 		}
-		add_action( 'woocommerce_blocks_enqueue_cart_block_scripts_after', array( __CLASS__, 'block_script' ) );
-		add_action( 'woocommerce_blocks_enqueue_checkout_block_scripts_after', array( __CLASS__, 'block_script' ) );
+		add_action( 'woocommerce_blocks_enqueue_cart_block_scripts_before', array( __CLASS__, 'block_script' ) );
+		add_action( 'woocommerce_blocks_enqueue_checkout_block_scripts_before', array( __CLASS__, 'block_script' ) );
 	}
 
 	/**
@@ -235,7 +235,7 @@ final class Cart_Integration {
 	}
 
 	/**
-	 * Script for the cart and checkout blocks.
+	 * Script for the cart and checkout blocks. Loads before them, because lines drawn earlier would miss the filter.
 	 */
 	public static function block_script() {
 		wp_enqueue_script( 'mdvs-blocks-cart', MDVS_URL . 'assets/js/blocks-cart.js', array( 'wc-blocks-checkout' ), MDVS_VERSION, true );

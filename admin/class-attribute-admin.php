@@ -32,11 +32,13 @@ final class Attribute_Admin {
 	 * Fields on the add form.
 	 */
 	public static function add_attribute() {
+		echo '<div class="mdvs-form-box">';
 		self::heading( false );
 		wp_nonce_field( 'mdvs_attribute', 'mdvs_attribute_nonce', false );
 		foreach ( Attribute_Manager::fields() as $key => $field ) {
 			self::field( $key, $field, $field['default'], 'mdvs_attribute', false );
 		}
+		echo '</div>';
 	}
 
 	/**
@@ -135,7 +137,8 @@ final class Attribute_Admin {
 			esc_html( Settings::types()[ $type ] ),
 			'<a href="' . esc_url( admin_url( 'edit.php?post_type=product&page=product_attributes&edit=' . wc_attribute_taxonomy_id_by_name( $taxonomy ) ) ) . '">' . esc_html__( 'Change type', 'manpreetdev-variation-swatches' ) . '</a>'
 		);
-		echo $table ? '<tr><td colspan="2" class="mdvs-note-cell">' . $note . '</td></tr>' : '<p>' . $note . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+		$note = '<div class="mdvs-term-note"><span class="mdvs-term-preview" data-type="' . esc_attr( $type ) . '" aria-hidden="true"></span><p>' . $note . '</p></div>';
+		echo $table ? '<tr><td colspan="2" class="mdvs-note-cell">' . $note . '</td></tr>' : $note; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 		foreach ( Term_Meta::fields() as $key => $field ) {
 			if ( empty( $field['types'] ) || in_array( $type, $field['types'], true ) ) {
 				self::field( $key, $field, $values[ $key ], 'mdvs_term', $table );
@@ -149,8 +152,10 @@ final class Attribute_Admin {
 	 * @param string $taxonomy Taxonomy.
 	 */
 	public static function add_term( $taxonomy ) {
+		echo '<div class="mdvs-form-box">';
 		self::term_fields( $taxonomy, Term_Meta::blank(), false );
 		wp_nonce_field( 'mdvs_term', 'mdvs_term_nonce', false );
+		echo '</div>';
 	}
 
 	/**

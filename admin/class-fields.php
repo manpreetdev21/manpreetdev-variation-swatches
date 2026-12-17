@@ -35,6 +35,15 @@ final class Fields {
 				printf( '<label class="mdvs-toggle"><input type="checkbox" id="%s" %s value="yes" %s%s><span aria-hidden="true"></span></label>', esc_attr( $id ), $name_attr, checked( $value, 'yes', false ), $describe );
 				break;
 
+			case 'segment':
+				// Few, short choices: all visible at once.
+				printf( '<fieldset class="mdvs-segment" id="%s"%s><legend class="screen-reader-text">%s</legend>', esc_attr( $id ), $describe, esc_html( $field['label'] ) );
+				foreach ( $field['choices'] as $key => $label ) {
+					printf( '<label><input type="radio" %s value="%s" %s%s><span>%s</span></label>', $name_attr, esc_attr( $key ), checked( (string) $value, (string) $key, false ), $css, esc_html( $label ) );
+				}
+				echo '</fieldset>';
+				break;
+
 			case 'select':
 				printf( '<select id="%s" %s%s%s>', esc_attr( $id ), $name_attr, $css, $describe );
 				foreach ( $field['choices'] as $key => $label ) {
@@ -106,7 +115,7 @@ final class Fields {
 	 */
 	public static function rows( array $fields, array $values, $base, $id, $attr = 'name' ) {
 		foreach ( $fields as $key => $field ) {
-			printf( '<div class="mdvs-row mdvs-row-%s" data-field="%s"%s>', esc_attr( $field['type'] ), esc_attr( $key ), self::show_if( $field ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in show_if().
+			printf( '<div class="mdvs-row mdvs-row-%s" id="%s-row" data-field="%s"%s>', esc_attr( $field['type'] ), esc_attr( $id . '-' . $key ), esc_attr( $key ), self::show_if( $field ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in show_if().
 			self::label( $id . '-' . $key, $field );
 			echo '<div class="mdvs-control">';
 			self::control( "{$base}[{$key}]", $id . '-' . $key, $field, $values[ $key ] ?? $field['default'], $attr );
@@ -121,7 +130,7 @@ final class Fields {
 	 * @param array  $field Field definition.
 	 */
 	public static function label( $id, array $field ) {
-		if ( in_array( $field['type'], array( 'multicheck', 'colors', 'image' ), true ) ) {
+		if ( in_array( $field['type'], array( 'multicheck', 'segment', 'colors', 'image' ), true ) ) {
 			printf( '<span class="mdvs-label">%s</span>', esc_html( $field['label'] ) );
 		} else {
 			printf( '<label class="mdvs-label" for="%s">%s</label>', esc_attr( $id ), esc_html( $field['label'] ) );

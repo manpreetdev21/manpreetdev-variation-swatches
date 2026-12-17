@@ -46,14 +46,15 @@ $mdvs_docs = array(
 	),
 );
 ?>
-<section class="mdvs-card mdvs-docs">
-	<h2><?php esc_html_e( 'Documentation', 'manpreetdev-variation-swatches' ); ?></h2>
+<div class="mdvs-sheet mdvs-docs">
 	<?php foreach ( $mdvs_docs as $mdvs_title => $mdvs_points ) : ?>
-		<h3><?php echo esc_html( $mdvs_title ); ?></h3>
-		<ul class="mdvs-issues">
-			<?php foreach ( $mdvs_points as $mdvs_point ) : ?>
-				<li><?php echo esc_html( $mdvs_point ); ?></li>
-			<?php endforeach; ?>
-		</ul>
+		<section>
+			<h3><?php echo esc_html( $mdvs_title ); ?></h3>
+			<div>
+				<?php foreach ( $mdvs_points as $mdvs_point ) : ?>
+					<p><?php echo esc_html( $mdvs_point ); ?></p>
+				<?php endforeach; ?>
+			</div>
+		</section>
 	<?php endforeach; ?>
-</section>
+</div>

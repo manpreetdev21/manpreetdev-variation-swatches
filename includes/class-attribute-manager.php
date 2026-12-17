@@ -88,6 +88,27 @@ final class Attribute_Manager {
 	}
 
 	/**
+	 * Labels of the Swatch Design settings that a saved configuration replaces.
+	 *
+	 * @param array $config Saved attribute or product settings.
+	 * @return array<string,string> Field key => label.
+	 */
+	public static function own_design( array $config ) {
+		$fields = array_diff_key( self::design_fields(), array_flip( array( 'tooltip', 'show_label' ) ) );
+		return wp_list_pluck( array_intersect_key( $fields, array_filter( $config, static fn( $value ) => is_string( $value ) && '' !== $value ) ), 'label' );
+	}
+
+	/**
+	 * Make an attribute follow the global design again. Its swatch type and other settings stay.
+	 *
+	 * @param int $attribute_id Attribute ID.
+	 */
+	public static function use_global_design( $attribute_id ) {
+		$config = self::all()[ $attribute_id ] ?? array();
+		self::save( $attribute_id, array_diff_key( $config, self::own_design( $config ) ) );
+	}
+
+	/**
 	 * Fields on the Products > Attributes form.
 	 *
 	 * @return array<string,array>
