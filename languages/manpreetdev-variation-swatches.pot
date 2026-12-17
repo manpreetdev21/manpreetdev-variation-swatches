@@ -1,0 +1,1631 @@
+# Copyright (C) 2026 Manpreet Singh
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-17T12:29:33+00:00\n"
+"Project-Id-Version: ManpreetDev Variation Swatches for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/manpreetdev-variation-swatches\n"
+"X-Domain: manpreetdev-variation-swatches\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: manpreetdev-variation-swatches.php:3
+msgid "ManpreetDev Variation Swatches for WooCommerce"
+msgstr ""
+
+#. Description of the plugin
+#: manpreetdev-variation-swatches.php:4
+msgid "Color, image, label, radio and image + text swatches for WooCommerce products, shop pages, cart, orders and filters. Every feature is free."
+msgstr ""
+
+#. Author of the plugin
+#: manpreetdev-variation-swatches.php:6
+msgid "Manpreet Singh"
+msgstr ""
+
+#: admin/class-admin.php:46
+#: admin/class-admin.php:242
+#: admin/class-product-admin.php:36
+msgid "Variation Swatches"
+msgstr ""
+
+#: admin/class-admin.php:57
+msgid "Settings"
+msgstr ""
+
+#: admin/class-admin.php:67
+msgid "Dashboard"
+msgstr ""
+
+#: admin/class-admin.php:70
+msgid "Tools"
+msgstr ""
+
+#: admin/class-admin.php:71
+#: admin/views/documentation.php:50
+msgid "Documentation"
+msgstr ""
+
+#: admin/class-admin.php:126
+msgid "Choose a swatch image"
+msgstr ""
+
+#: admin/class-admin.php:127
+msgid "Use this image"
+msgstr ""
+
+#: admin/class-admin.php:128
+#: admin/class-fields.php:69
+#: admin/class-fields.php:84
+msgid "Remove"
+msgstr ""
+
+#: admin/class-admin.php:129
+msgid "Color"
+msgstr ""
+
+#: admin/class-admin.php:130
+msgid "Reset the selected plugin data? This cannot be undone."
+msgstr ""
+
+#: admin/class-admin.php:131
+msgid "Attributes changed. Update the product to see them here."
+msgstr ""
+
+#: admin/class-admin.php:145
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: admin/class-admin.php:150
+msgid "Only administrators can export, import or reset settings."
+msgstr ""
+
+#: admin/class-admin.php:159
+msgid "Settings saved."
+msgstr ""
+
+#. translators: %d: number of cache entries.
+#: admin/class-admin.php:164
+#, php-format
+msgid "Plugin caches cleared (%d entries)."
+msgstr ""
+
+#. translators: %d: number of removed entries.
+#: admin/class-admin.php:169
+#, php-format
+msgid "Attribute configuration refreshed. Leftovers of deleted attributes removed: %d."
+msgstr ""
+
+#: admin/class-admin.php:193
+msgid "Plugin settings reset. Products, variations and attributes were not changed."
+msgstr ""
+
+#: admin/class-admin.php:207
+msgid "Choose a JSON file of up to 2 MB."
+msgstr ""
+
+#. translators: 1: number of attributes, 2: number of terms.
+#: admin/class-admin.php:214
+#, php-format
+msgid "Settings imported. Attributes updated: %1$d. Terms updated: %2$d."
+msgstr ""
+
+#. translators: %s: plugin names.
+#: admin/class-admin.php:248
+#, php-format
+msgid "Another swatch plugin is active: %s. Both replace the same dropdowns, so deactivate one of them."
+msgstr ""
+
+#: admin/class-admin.php:251
+msgid "Variation Swatches sections"
+msgstr ""
+
+#: admin/class-attribute-admin.php:63
+msgid "Variation swatches"
+msgstr ""
+
+#. translators: 1: swatch type, 2: link to the attribute settings.
+#: admin/class-attribute-admin.php:134
+#, php-format
+msgid "Swatch type: %1$s. %2$s"
+msgstr ""
+
+#: admin/class-attribute-admin.php:136
+msgid "Change type"
+msgstr ""
+
+#: admin/class-attribute-admin.php:194
+msgid "Swatch"
+msgstr ""
+
+#: admin/class-fields.php:53
+msgid "No global attributes yet."
+msgstr ""
+
+#: admin/class-fields.php:71
+msgid "Add color"
+msgstr ""
+
+#: admin/class-fields.php:83
+msgid "Choose image"
+msgstr ""
+
+#: admin/class-product-admin.php:61
+msgid "Use swatches for this product"
+msgstr ""
+
+#: admin/class-product-admin.php:67
+msgid "All attributes of this product"
+msgstr ""
+
+#: admin/class-product-admin.php:78
+msgid "Add attributes to this product and save it to customize their swatches."
+msgstr ""
+
+#: admin/class-product-admin.php:114
+#: admin/class-product-admin.php:125
+msgid "Customized"
+msgstr ""
+
+#: admin/class-product-admin.php:119
+msgid "Options"
+msgstr ""
+
+#: admin/views/dashboard.php:14
+msgid "Products using swatches"
+msgstr ""
+
+#: admin/views/dashboard.php:15
+msgid "Global attributes configured"
+msgstr ""
+
+#: admin/views/dashboard.php:16
+msgid "Color attributes"
+msgstr ""
+
+#: admin/views/dashboard.php:17
+msgid "Image attributes"
+msgstr ""
+
+#: admin/views/dashboard.php:18
+msgid "Label attributes"
+msgstr ""
+
+#: admin/views/dashboard.php:19
+msgid "Radio attributes"
+msgstr ""
+
+#: admin/views/dashboard.php:32
+msgid "Get started"
+msgstr ""
+
+#: admin/views/dashboard.php:34
+msgid "Choose a swatch type for your attributes"
+msgstr ""
+
+#: admin/views/dashboard.php:35
+msgid "Open \"Configure terms\" of an attribute to set its colors and images"
+msgstr ""
+
+#: admin/views/dashboard.php:36
+msgid "Match the design to your theme"
+msgstr ""
+
+#: admin/views/dashboard.php:37
+msgid "Decide what shop pages show"
+msgstr ""
+
+#: admin/views/dashboard.php:39
+msgid "Read the documentation"
+msgstr ""
+
+#: admin/views/dashboard.php:42
+msgid "Status"
+msgstr ""
+
+#: admin/views/dashboard.php:44
+#: includes/class-settings.php:278
+msgid "Swatches"
+msgstr ""
+
+#: admin/views/dashboard.php:44
+msgid "On"
+msgstr ""
+
+#: admin/views/dashboard.php:44
+msgid "Off"
+msgstr ""
+
+#: admin/views/dashboard.php:45
+msgid "Plugin version"
+msgstr ""
+
+#: admin/views/dashboard.php:47
+msgid "WooCommerce"
+msgstr ""
+
+#. translators: %s: WooCommerce version.
+#: admin/views/dashboard.php:53
+#, php-format
+msgid "newer than the tested version %s"
+msgstr ""
+
+#: admin/views/dashboard.php:55
+msgid "compatible"
+msgstr ""
+
+#: admin/views/dashboard.php:60
+msgid "High-performance order storage"
+msgstr ""
+
+#: admin/views/dashboard.php:60
+msgid "On, supported"
+msgstr ""
+
+#: admin/views/dashboard.php:60
+msgid "Off, supported"
+msgstr ""
+
+#: admin/views/documentation.php:13
+msgid "Set up swatches"
+msgstr ""
+
+#: admin/views/documentation.php:14
+msgid "Go to Products > Attributes and edit an attribute. Under \"Variation swatches\", choose a swatch type and, if needed, its own shape, size and colors."
+msgstr ""
+
+#: admin/views/documentation.php:15
+msgid "Click \"Configure terms\" and edit each term. Color attributes accept one color, two colors, many colors or a gradient. Image attributes take a picture from the media library."
+msgstr ""
+
+#: admin/views/documentation.php:16
+msgid "Custom attributes that exist on one product only are styled in the Variation Swatches tab of that product."
+msgstr ""
+
+#: admin/views/documentation.php:17
+msgid "For attributes of the WooCommerce \"visual\" type, colors and images entered there are used until you set your own."
+msgstr ""
+
+#: admin/views/documentation.php:19
+msgid "Customize one product"
+msgstr ""
+
+#: admin/views/documentation.php:20
+msgid "Edit the product and open Product data > Variation Swatches. You can turn swatches off, change the type, shape or size, and set colors, images, labels, tooltips and positions per option."
+msgstr ""
+
+#: admin/views/documentation.php:21
+msgid "Product settings win over attribute settings, and attribute settings win over the global design."
+msgstr ""
+
+#: admin/views/documentation.php:22
+msgid "A hidden attribute follows the other choices and takes an option that is in stock, preferably its default under Variations > Default Form Values."
+msgstr ""
+
+#: admin/views/documentation.php:24
+msgid "Shop pages"
+msgstr ""
+
+#: admin/views/documentation.php:25
+msgid "When a customer picks every attribute of a product, the price updates and the button adds that variation to the cart. With a partial selection, the button leads to the product page with those options selected."
+msgstr ""
+
+#: admin/views/documentation.php:26
+msgid "If your theme uses its own product cards without WooCommerce hooks, add [mdvs_swatches] to the card template or use [mdvs_swatches id=\"123\"]."
+msgstr ""
+
+#: admin/views/documentation.php:28
+msgid "Product filter"
+msgstr ""
+
+#: admin/views/documentation.php:29
+msgid "Add the \"Swatch Product Filter\" block or widget to a shop sidebar or template, or use the shortcode: [mdvs_filter attribute=\"pa_color,pa_size\" query_type=\"or\" ajax=\"yes\" counts=\"yes\" labels=\"no\"]."
+msgstr ""
+
+#: admin/views/documentation.php:30
+msgid "Filters appear on the shop, category, tag and attribute pages. They use the standard WooCommerce filter links, so sorting, pagination and other filters keep working."
+msgstr ""
+
+#: admin/views/documentation.php:31
+msgid "If AJAX filtering reloads the page, enter the CSS selector of your product area under Advanced Settings."
+msgstr ""
+
+#: admin/views/documentation.php:33
+msgid "Stock"
+msgstr ""
+
+#: admin/views/documentation.php:34
+msgid "Quantities come from WooCommerce and appear only when a swatch stands for one variation with managed stock. They stay hidden if WooCommerce is set to never show the quantity."
+msgstr ""
+
+#: admin/views/documentation.php:35
+msgid "Texts may contain {stock}, which becomes the remaining quantity."
+msgstr ""
+
+#: admin/views/documentation.php:37
+msgid "For developers"
+msgstr ""
+
+#: admin/views/documentation.php:38
+msgid "Copy frontend/templates/swatches.php to yourtheme/woocommerce/swatches.php to change the markup."
+msgstr ""
+
+#: admin/views/documentation.php:39
+msgid "Filters: mdvs_product_enabled, mdvs_attribute_config, mdvs_swatches, mdvs_variation_matrix. Action: mdvs_loaded."
+msgstr ""
+
+#: admin/views/documentation.php:40
+msgid "JavaScript events: mdvs_synced on the variation form, mdvs_archive_variation and mdvs_filtered on the body. After adding product cards with your own script, call MDVS.startArchives()."
+msgstr ""
+
+#: admin/views/documentation.php:42
+msgid "Troubleshooting"
+msgstr ""
+
+#: admin/views/documentation.php:43
+msgid "Dropdowns still show: check that swatches are on, that no other swatch plugin is active, and that the attribute is not set to \"Dropdown\"."
+msgstr ""
+
+#: admin/views/documentation.php:44
+msgid "An option appears as text: it has no color or image yet. Tools > Checks lists all of them."
+msgstr ""
+
+#: admin/views/documentation.php:45
+msgid "The new WooCommerce \"Add to Cart + Options\" block draws its own variation picker. Swatches replace the classic variation form, which is also used by the standard Add to Cart block."
+msgstr ""
+
+#: admin/views/preview.php:13
+msgid "Normal"
+msgstr ""
+
+#: admin/views/preview.php:14
+msgid "Hover"
+msgstr ""
+
+#: admin/views/preview.php:15
+msgid "Selected"
+msgstr ""
+
+#: admin/views/preview.php:16
+msgid "Unavailable"
+msgstr ""
+
+#: admin/views/preview.php:17
+msgid "Sold out"
+msgstr ""
+
+#: admin/views/preview.php:24
+#: admin/views/preview.php:25
+msgid "Live preview"
+msgstr ""
+
+#: admin/views/preview.php:26
+msgid "From left: normal, hover, selected, unavailable, out of stock."
+msgstr ""
+
+#: admin/views/preview.php:66
+#: includes/class-attribute-manager.php:70
+msgid "Tooltip"
+msgstr ""
+
+#: admin/views/preview.php:67
+msgid "Forest green"
+msgstr ""
+
+#: admin/views/settings.php:29
+msgid "Save changes"
+msgstr ""
+
+#: admin/views/tools.php:27
+msgid "Check result"
+msgstr ""
+
+#: admin/views/tools.php:31
+msgid "Edit"
+msgstr ""
+
+#: admin/views/tools.php:35
+msgid "No problems found."
+msgstr ""
+
+#: admin/views/tools.php:41
+msgid "Caches"
+msgstr ""
+
+#: admin/views/tools.php:42
+msgid "Availability data refreshes by itself when products change. Use these after direct database changes."
+msgstr ""
+
+#: admin/views/tools.php:45
+msgid "Clear plugin caches"
+msgstr ""
+
+#: admin/views/tools.php:46
+msgid "Refresh attribute configuration"
+msgstr ""
+
+#: admin/views/tools.php:51
+msgid "Checks"
+msgstr ""
+
+#: admin/views/tools.php:52
+msgid "Checks only read data. Each result links to the screen where you can fix it."
+msgstr ""
+
+#: admin/views/tools.php:55
+msgid "Validate attribute settings"
+msgstr ""
+
+#: admin/views/tools.php:56
+msgid "Find missing images"
+msgstr ""
+
+#: admin/views/tools.php:57
+msgid "Find missing or invalid colors"
+msgstr ""
+
+#: admin/views/tools.php:63
+msgid "Export and import"
+msgstr ""
+
+#: admin/views/tools.php:64
+msgid "The file holds plugin settings plus attribute and term designs. Importing updates existing attributes and terms by slug and never creates any. Images are only kept on the same site."
+msgstr ""
+
+#: admin/views/tools.php:65
+msgid "Download settings"
+msgstr ""
+
+#: admin/views/tools.php:69
+msgid "Settings file"
+msgstr ""
+
+#: admin/views/tools.php:71
+msgid "Import settings"
+msgstr ""
+
+#: admin/views/tools.php:75
+msgid "Reset"
+msgstr ""
+
+#: admin/views/tools.php:76
+msgid "Restores the default settings. Products, variations and attributes are never deleted."
+msgstr ""
+
+#: admin/views/tools.php:80
+msgid "Also delete the swatch designs of attributes, terms and products"
+msgstr ""
+
+#: admin/views/tools.php:81
+msgid "Reset settings"
+msgstr ""
+
+#: admin/views/tools.php:87
+#: admin/views/tools.php:97
+msgid "Debug information"
+msgstr ""
+
+#. translators: %s: link to the log screen.
+#: admin/views/tools.php:92
+#, php-format
+msgid "Include this in support requests. Debug messages are in %s when the debug log is on."
+msgstr ""
+
+#: admin/views/tools.php:93
+msgid "WooCommerce logs"
+msgstr ""
+
+#: frontend/class-archive.php:151
+msgid "Clear"
+msgstr ""
+
+#: frontend/class-frontend.php:124
+msgid "unavailable"
+msgstr ""
+
+#: frontend/class-frontend.php:125
+msgid "out of stock"
+msgstr ""
+
+#: frontend/class-frontend.php:126
+msgid "Link copied"
+msgstr ""
+
+#: frontend/class-frontend.php:127
+msgid "Could not copy. The link is:"
+msgstr ""
+
+#: frontend/class-frontend.php:128
+#: includes/class-ajax-handler.php:49
+msgid "Sorry, no product matches this selection. Please choose another combination."
+msgstr ""
+
+#: frontend/class-frontend.php:129
+#: includes/class-ajax-handler.php:81
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: frontend/class-frontend.php:130
+msgid "View cart"
+msgstr ""
+
+#: frontend/class-frontend.php:131
+msgid "Product list updated."
+msgstr ""
+
+#: includes/class-ajax-handler.php:52
+msgid "Sorry, this option is out of stock."
+msgstr ""
+
+#: includes/class-attribute-manager.php:35
+#: includes/class-attribute-manager.php:97
+#: includes/class-product-settings.php:31
+msgid "Use the default"
+msgstr ""
+
+#: includes/class-attribute-manager.php:38
+#: includes/class-settings.php:308
+msgid "Shape"
+msgstr ""
+
+#: includes/class-attribute-manager.php:40
+#: includes/class-settings.php:309
+#: includes/class-settings.php:592
+msgid "Corner radius (px)"
+msgstr ""
+
+#: includes/class-attribute-manager.php:51
+#: includes/class-settings.php:310
+msgid "Width (px)"
+msgstr ""
+
+#: includes/class-attribute-manager.php:61
+#: includes/class-settings.php:311
+msgid "Height (px)"
+msgstr ""
+
+#: includes/class-attribute-manager.php:71
+msgid "Names under color and image swatches"
+msgstr ""
+
+#: includes/class-attribute-manager.php:72
+#: includes/class-settings.php:365
+msgid "Image cropping"
+msgstr ""
+
+#: includes/class-attribute-manager.php:73
+#: includes/class-settings.php:366
+msgid "Image focus"
+msgstr ""
+
+#: includes/class-attribute-manager.php:75
+#: includes/class-settings.php:347
+#: includes/class-settings.php:593
+msgid "Font size (px)"
+msgstr ""
+
+#: includes/class-attribute-manager.php:84
+#: includes/class-settings.php:182
+#: includes/class-settings.php:588
+#: includes/class-term-meta.php:51
+msgid "Background"
+msgstr ""
+
+#: includes/class-attribute-manager.php:85
+#: includes/class-term-meta.php:52
+msgid "Text color"
+msgstr ""
+
+#: includes/class-attribute-manager.php:86
+#: includes/class-term-meta.php:53
+msgid "Border color"
+msgstr ""
+
+#: includes/class-attribute-manager.php:97
+#: includes/class-product-settings.php:33
+msgid "Swatch type"
+msgstr ""
+
+#: includes/class-attribute-manager.php:108
+msgid "Show"
+msgstr ""
+
+#: includes/class-attribute-manager.php:109
+#: includes/class-settings.php:621
+msgid "Hide"
+msgstr ""
+
+#. translators: %s: minimum WooCommerce version.
+#: includes/class-plugin.php:64
+#, php-format
+msgid "ManpreetDev Variation Swatches needs WooCommerce %s or newer to be active."
+msgstr ""
+
+#: includes/class-product-filter.php:58
+#: widgets/class-swatch-filter-widget.php:29
+#: assets/js/filter-block.js:67
+msgid "Swatch Product Filter"
+msgstr ""
+
+#: includes/class-product-filter.php:117
+msgid "Clear filters"
+msgstr ""
+
+#. translators: 1: option name, 2: number of products.
+#: includes/class-product-filter.php:174
+#, php-format
+msgid "%1$s, %2$d product"
+msgid_plural "%1$s, %2$d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-product-settings.php:34
+msgid "Selected option next to the attribute name"
+msgstr ""
+
+#: includes/class-product-settings.php:46
+msgid "Visibility"
+msgstr ""
+
+#: includes/class-product-settings.php:49
+msgid "Show everywhere"
+msgstr ""
+
+#: includes/class-product-settings.php:50
+msgid "Hide in product lists"
+msgstr ""
+
+#: includes/class-product-settings.php:51
+msgid "Hide on the product page"
+msgstr ""
+
+#: includes/class-product-settings.php:52
+msgid "Hide everywhere"
+msgstr ""
+
+#: includes/class-product-settings.php:54
+msgid "A hidden attribute follows the other choices: it takes an option that is in stock, preferably its default value."
+msgstr ""
+
+#: includes/class-product-settings.php:66
+#: includes/class-settings.php:522
+#: includes/class-settings.php:594
+msgid "Position"
+msgstr ""
+
+#: includes/class-settings.php:43
+msgid "Dropdown (no swatches)"
+msgstr ""
+
+#: includes/class-settings.php:44
+msgid "Color (single, dual, multi, gradient)"
+msgstr ""
+
+#: includes/class-settings.php:45
+#: includes/class-term-meta.php:47
+msgid "Image"
+msgstr ""
+
+#: includes/class-settings.php:46
+msgid "Label / button"
+msgstr ""
+
+#: includes/class-settings.php:47
+msgid "Radio button"
+msgstr ""
+
+#: includes/class-settings.php:48
+msgid "Image + text"
+msgstr ""
+
+#: includes/class-settings.php:59
+msgid "Circle / pill"
+msgstr ""
+
+#: includes/class-settings.php:60
+msgid "Square"
+msgstr ""
+
+#: includes/class-settings.php:61
+msgid "Rounded square"
+msgstr ""
+
+#: includes/class-settings.php:62
+msgid "Custom corner radius"
+msgstr ""
+
+#: includes/class-settings.php:73
+msgid "Crop to fill"
+msgstr ""
+
+#: includes/class-settings.php:74
+msgid "Show the whole image"
+msgstr ""
+
+#: includes/class-settings.php:85
+#: includes/class-settings.php:385
+#: includes/class-settings.php:453
+msgid "Center"
+msgstr ""
+
+#: includes/class-settings.php:86
+msgid "Top"
+msgstr ""
+
+#: includes/class-settings.php:87
+msgid "Bottom"
+msgstr ""
+
+#: includes/class-settings.php:88
+msgid "Left"
+msgstr ""
+
+#: includes/class-settings.php:89
+msgid "Right"
+msgstr ""
+
+#: includes/class-settings.php:192
+#: includes/class-settings.php:345
+#: includes/class-settings.php:589
+msgid "Text"
+msgstr ""
+
+#: includes/class-settings.php:202
+#: includes/class-settings.php:590
+msgid "Border"
+msgstr ""
+
+#: includes/class-settings.php:213
+msgid "Opacity (%)"
+msgstr ""
+
+#: includes/class-settings.php:235
+msgid "General Settings"
+msgstr ""
+
+#: includes/class-settings.php:239
+msgid "Swatch Design"
+msgstr ""
+
+#: includes/class-settings.php:244
+msgid "Product Page"
+msgstr ""
+
+#: includes/class-settings.php:248
+msgid "Shop & Archive"
+msgstr ""
+
+#: includes/class-settings.php:252
+msgid "Tooltip Settings"
+msgstr ""
+
+#: includes/class-settings.php:257
+msgid "Stock Settings"
+msgstr ""
+
+#: includes/class-settings.php:262
+msgid "Advanced Settings"
+msgstr ""
+
+#: includes/class-settings.php:280
+msgid "Enable variation swatches"
+msgstr ""
+
+#: includes/class-settings.php:280
+msgid "Turns swatches on for product pages and quick views. Individual products can opt out."
+msgstr ""
+
+#: includes/class-settings.php:281
+msgid "Attributes without a swatch type"
+msgstr ""
+
+#: includes/class-settings.php:281
+msgid "Used for custom product attributes and for global attributes you have not configured yet."
+msgstr ""
+
+#: includes/class-settings.php:285
+msgid "Cart, checkout and orders"
+msgstr ""
+
+#: includes/class-settings.php:286
+msgid "Shows a small swatch next to the purchased variation. Display only: cart and order data are never changed."
+msgstr ""
+
+#: includes/class-settings.php:288
+msgid "Cart page"
+msgstr ""
+
+#: includes/class-settings.php:289
+msgid "Mini cart"
+msgstr ""
+
+#: includes/class-settings.php:290
+msgid "Checkout"
+msgstr ""
+
+#: includes/class-settings.php:291
+msgid "Order confirmation and order details"
+msgstr ""
+
+#: includes/class-settings.php:292
+msgid "Order emails (HTML emails only)"
+msgstr ""
+
+#: includes/class-settings.php:306
+msgid "Size and shape"
+msgstr ""
+
+#: includes/class-settings.php:310
+msgid "Label swatches use this as their minimum width."
+msgstr ""
+
+#: includes/class-settings.php:313
+msgid "Mobile width (px)"
+msgstr ""
+
+#: includes/class-settings.php:319
+msgid "Screens up to 767px. Leave empty to keep the desktop size."
+msgstr ""
+
+#: includes/class-settings.php:322
+msgid "Mobile height (px)"
+msgstr ""
+
+#: includes/class-settings.php:323
+#: includes/class-settings.php:591
+msgid "Border width (px)"
+msgstr ""
+
+#: includes/class-settings.php:324
+msgid "Gap between border and color or image (px)"
+msgstr ""
+
+#: includes/class-settings.php:328
+#: includes/class-settings.php:331
+msgid "Layout"
+msgstr ""
+
+#: includes/class-settings.php:334
+msgid "Wrap onto new lines"
+msgstr ""
+
+#: includes/class-settings.php:335
+msgid "One per line"
+msgstr ""
+
+#: includes/class-settings.php:336
+msgid "Single scrolling row"
+msgstr ""
+
+#: includes/class-settings.php:339
+#: includes/class-settings.php:551
+msgid "Alignment"
+msgstr ""
+
+#: includes/class-settings.php:340
+msgid "Horizontal spacing (px)"
+msgstr ""
+
+#: includes/class-settings.php:341
+msgid "Vertical spacing (px)"
+msgstr ""
+
+#: includes/class-settings.php:349
+msgid "Font weight"
+msgstr ""
+
+#: includes/class-settings.php:352
+msgid "Regular"
+msgstr ""
+
+#: includes/class-settings.php:353
+msgid "Medium"
+msgstr ""
+
+#: includes/class-settings.php:354
+msgid "Semi-bold"
+msgstr ""
+
+#: includes/class-settings.php:355
+msgid "Bold"
+msgstr ""
+
+#: includes/class-settings.php:359
+msgid "Uppercase labels"
+msgstr ""
+
+#: includes/class-settings.php:363
+msgid "Images and image + text"
+msgstr ""
+
+#: includes/class-settings.php:368
+msgid "Image + text: image position"
+msgstr ""
+
+#: includes/class-settings.php:371
+msgid "Before the text"
+msgstr ""
+
+#: includes/class-settings.php:372
+msgid "After the text"
+msgstr ""
+
+#: includes/class-settings.php:373
+msgid "Above the text"
+msgstr ""
+
+#: includes/class-settings.php:374
+msgid "Below the text"
+msgstr ""
+
+#: includes/class-settings.php:378
+msgid "Image + text: spacing (px)"
+msgstr ""
+
+#: includes/class-settings.php:379
+msgid "Image + text: font size (px)"
+msgstr ""
+
+#: includes/class-settings.php:381
+msgid "Image + text: text alignment"
+msgstr ""
+
+#: includes/class-settings.php:384
+#: includes/class-settings.php:452
+msgid "Start"
+msgstr ""
+
+#: includes/class-settings.php:386
+#: includes/class-settings.php:454
+msgid "End"
+msgstr ""
+
+#: includes/class-settings.php:393
+msgid "Radio buttons"
+msgstr ""
+
+#: includes/class-settings.php:395
+msgid "Radio size (px)"
+msgstr ""
+
+#: includes/class-settings.php:396
+msgid "Selected radio color"
+msgstr ""
+
+#: includes/class-settings.php:397
+msgid "Frame each radio option"
+msgstr ""
+
+#: includes/class-settings.php:401
+msgid "State: normal"
+msgstr ""
+
+#: includes/class-settings.php:405
+msgid "State: hover"
+msgstr ""
+
+#: includes/class-settings.php:408
+msgid "Hover effect"
+msgstr ""
+
+#: includes/class-settings.php:411
+#: includes/class-settings.php:599
+msgid "None"
+msgstr ""
+
+#: includes/class-settings.php:412
+msgid "Grow"
+msgstr ""
+
+#: includes/class-settings.php:413
+msgid "Lift"
+msgstr ""
+
+#: includes/class-settings.php:414
+msgid "Shadow"
+msgstr ""
+
+#: includes/class-settings.php:420
+msgid "State: selected"
+msgstr ""
+
+#: includes/class-settings.php:422
+msgid "Show a check mark on color and image swatches"
+msgstr ""
+
+#: includes/class-settings.php:426
+msgid "State: unavailable combination"
+msgstr ""
+
+#: includes/class-settings.php:430
+msgid "State: out of stock"
+msgstr ""
+
+#: includes/class-settings.php:432
+msgid "Cross-out line"
+msgstr ""
+
+#: includes/class-settings.php:436
+msgid "State: keyboard focus"
+msgstr ""
+
+#: includes/class-settings.php:438
+msgid "Focus ring color"
+msgstr ""
+
+#: includes/class-settings.php:439
+msgid "Focus ring width (px)"
+msgstr ""
+
+#: includes/class-settings.php:466
+msgid "Selection"
+msgstr ""
+
+#: includes/class-settings.php:468
+msgid "Show the selected option next to the attribute name"
+msgstr ""
+
+#: includes/class-settings.php:469
+msgid "Separator"
+msgstr ""
+
+#: includes/class-settings.php:470
+#: widgets/class-swatch-filter-widget.php:66
+#: assets/js/filter-block.js:62
+msgid "Show names under color and image swatches"
+msgstr ""
+
+#: includes/class-settings.php:471
+msgid "Place attribute names above the swatches"
+msgstr ""
+
+#: includes/class-settings.php:472
+msgid "Click a selected swatch again to clear it"
+msgstr ""
+
+#: includes/class-settings.php:473
+msgid "Swatches shown before \"more\""
+msgstr ""
+
+#: includes/class-settings.php:473
+msgid "0 shows every swatch."
+msgstr ""
+
+#: includes/class-settings.php:474
+msgid "Show swatches in the Additional information table"
+msgstr ""
+
+#: includes/class-settings.php:474
+msgid "Works for simple and variable products."
+msgstr ""
+
+#: includes/class-settings.php:478
+msgid "Product gallery"
+msgstr ""
+
+#: includes/class-settings.php:479
+msgid "WooCommerce swaps the image or gallery when a full variation is selected."
+msgstr ""
+
+#: includes/class-settings.php:481
+msgid "Also change the image on a partial selection"
+msgstr ""
+
+#: includes/class-settings.php:481
+msgid "For example, picking a color shows that color before a size is chosen. Applies when every matching variation shares one image."
+msgstr ""
+
+#: includes/class-settings.php:485
+msgid "Variation URLs"
+msgstr ""
+
+#: includes/class-settings.php:487
+msgid "Update the page URL with the selection"
+msgstr ""
+
+#: includes/class-settings.php:487
+msgid "Shared links, refresh and the back and forward buttons restore the selection."
+msgstr ""
+
+#: includes/class-settings.php:488
+msgid "Show a \"copy link\" button for the selected variation"
+msgstr ""
+
+#: includes/class-settings.php:489
+msgid "Button text"
+msgstr ""
+
+#: includes/class-settings.php:489
+msgid "Copy link to this option"
+msgstr ""
+
+#: includes/class-settings.php:504
+msgid "Display"
+msgstr ""
+
+#: includes/class-settings.php:506
+msgid "Show swatches in product lists"
+msgstr ""
+
+#: includes/class-settings.php:509
+msgid "Where"
+msgstr ""
+
+#: includes/class-settings.php:513
+msgid "Shop, category and tag pages"
+msgstr ""
+
+#: includes/class-settings.php:514
+msgid "Related products"
+msgstr ""
+
+#: includes/class-settings.php:515
+msgid "Upsells"
+msgstr ""
+
+#: includes/class-settings.php:516
+msgid "Cross-sells"
+msgstr ""
+
+#: includes/class-settings.php:517
+msgid "Product shortcodes, blocks and other lists"
+msgstr ""
+
+#: includes/class-settings.php:525
+msgid "Before the button"
+msgstr ""
+
+#: includes/class-settings.php:526
+msgid "After the button"
+msgstr ""
+
+#: includes/class-settings.php:527
+msgid "Only where I use the [mdvs_swatches] shortcode"
+msgstr ""
+
+#: includes/class-settings.php:532
+msgid "Attributes to show"
+msgstr ""
+
+#: includes/class-settings.php:536
+msgid "None checked shows every variation attribute that has swatches. Add to cart from the list needs all attributes of a product to be shown."
+msgstr ""
+
+#: includes/class-settings.php:539
+msgid "Maximum visible swatches"
+msgstr ""
+
+#: includes/class-settings.php:539
+msgid "Per attribute. 0 shows every swatch."
+msgstr ""
+
+#: includes/class-settings.php:540
+msgid "\"More\" text"
+msgstr ""
+
+#: includes/class-settings.php:540
+msgid "+{count} more"
+msgstr ""
+
+#: includes/class-settings.php:542
+msgid "\"More\" opens"
+msgstr ""
+
+#: includes/class-settings.php:545
+msgid "The remaining swatches"
+msgstr ""
+
+#: includes/class-settings.php:546
+msgid "The product page"
+msgstr ""
+
+#: includes/class-settings.php:549
+msgid "Swatch width (px)"
+msgstr ""
+
+#: includes/class-settings.php:550
+msgid "Swatch height (px)"
+msgstr ""
+
+#: includes/class-settings.php:552
+msgid "Show tooltips"
+msgstr ""
+
+#: includes/class-settings.php:556
+msgid "Selection and cart"
+msgstr ""
+
+#: includes/class-settings.php:558
+msgid "Select variations in the list"
+msgstr ""
+
+#: includes/class-settings.php:558
+msgid "Off: each swatch links to the product page with that option selected."
+msgstr ""
+
+#: includes/class-settings.php:559
+msgid "Show the selected option names"
+msgstr ""
+
+#: includes/class-settings.php:560
+msgid "AJAX add to cart for the selected variation"
+msgstr ""
+
+#: includes/class-settings.php:561
+msgid "Button text when a variation is selected"
+msgstr ""
+
+#: includes/class-settings.php:561
+msgid "Add to cart"
+msgstr ""
+
+#: includes/class-settings.php:575
+msgid "Content"
+msgstr ""
+
+#: includes/class-settings.php:576
+msgid "Tooltips show the custom tooltip text of an option, or its name. They open on hover, on keyboard focus and briefly on tap."
+msgstr ""
+
+#: includes/class-settings.php:578
+msgid "Enable tooltips"
+msgstr ""
+
+#: includes/class-settings.php:579
+msgid "Show a larger image for image swatches"
+msgstr ""
+
+#: includes/class-settings.php:579
+msgid "A tooltip image set on an option is always shown."
+msgstr ""
+
+#: includes/class-settings.php:580
+msgid "Show a larger color sample for color swatches"
+msgstr ""
+
+#: includes/class-settings.php:581
+msgid "Show the variation price"
+msgstr ""
+
+#: includes/class-settings.php:582
+msgid "Image and color sample size (px)"
+msgstr ""
+
+#: includes/class-settings.php:586
+msgid "Look and behavior"
+msgstr ""
+
+#: includes/class-settings.php:594
+msgid "Moves to the opposite side when there is no room."
+msgstr ""
+
+#: includes/class-settings.php:596
+msgid "Animation"
+msgstr ""
+
+#: includes/class-settings.php:600
+msgid "Fade"
+msgstr ""
+
+#: includes/class-settings.php:601
+msgid "Slide"
+msgstr ""
+
+#: includes/class-settings.php:602
+msgid "Zoom"
+msgstr ""
+
+#: includes/class-settings.php:605
+msgid "Delay before opening (ms)"
+msgstr ""
+
+#: includes/class-settings.php:618
+msgid "Fade and disable"
+msgstr ""
+
+#: includes/class-settings.php:619
+msgid "Blur"
+msgstr ""
+
+#: includes/class-settings.php:620
+msgid "Cross out"
+msgstr ""
+
+#: includes/class-settings.php:625
+msgid "Availability"
+msgstr ""
+
+#: includes/class-settings.php:627
+msgid "Options that do not exist for the current selection"
+msgstr ""
+
+#: includes/class-settings.php:628
+msgid "Out-of-stock options"
+msgstr ""
+
+#: includes/class-settings.php:629
+msgid "Let customers select out-of-stock options"
+msgstr ""
+
+#: includes/class-settings.php:629
+msgid "They see the WooCommerce out-of-stock message and cannot add the product to the cart. Not used with \"Fade and disable\"."
+msgstr ""
+
+#: includes/class-settings.php:630
+msgid "Show an out-of-stock label under the swatch"
+msgstr ""
+
+#: includes/class-settings.php:631
+msgid "Label text"
+msgstr ""
+
+#: includes/class-settings.php:631
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-settings.php:635
+msgid "Stock indicator"
+msgstr ""
+
+#: includes/class-settings.php:636
+msgid "Appears under a swatch only when it identifies exactly one variation with managed stock. The WooCommerce \"Stock display format\" setting is respected, and variations that allow backorders show no quantity."
+msgstr ""
+
+#: includes/class-settings.php:639
+msgid "Show remaining stock"
+msgstr ""
+
+#: includes/class-settings.php:642
+msgid "Never"
+msgstr ""
+
+#: includes/class-settings.php:643
+msgid "Only when stock is low"
+msgstr ""
+
+#: includes/class-settings.php:644
+msgid "Always"
+msgstr ""
+
+#: includes/class-settings.php:648
+msgid "Low-stock threshold"
+msgstr ""
+
+#: includes/class-settings.php:654
+msgid "Leave empty to use the WooCommerce threshold of each product."
+msgstr ""
+
+#: includes/class-settings.php:657
+msgid "Stock text"
+msgstr ""
+
+#: includes/class-settings.php:657
+msgid "{stock} in stock"
+msgstr ""
+
+#: includes/class-settings.php:658
+msgid "Low-stock text"
+msgstr ""
+
+#: includes/class-settings.php:658
+msgid "Only {stock} left"
+msgstr ""
+
+#: includes/class-settings.php:659
+msgid "Low-stock color"
+msgstr ""
+
+#: includes/class-settings.php:673
+msgid "Performance"
+msgstr ""
+
+#: includes/class-settings.php:676
+msgid "Load scripts and styles"
+msgstr ""
+
+#: includes/class-settings.php:679
+msgid "Only where swatches can appear"
+msgstr ""
+
+#: includes/class-settings.php:680
+msgid "On every page"
+msgstr ""
+
+#: includes/class-settings.php:683
+msgid "AJAX variation threshold"
+msgstr ""
+
+#: includes/class-settings.php:683
+msgid "Products with more variations than this load variation details on demand. Swatch availability stays instant either way."
+msgstr ""
+
+#: includes/class-settings.php:687
+msgid "Compatibility"
+msgstr ""
+
+#: includes/class-settings.php:689
+msgid "Start swatches in quick-view popups"
+msgstr ""
+
+#: includes/class-settings.php:689
+msgid "Watches product lists for variation forms added by a theme or quick-view plugin."
+msgstr ""
+
+#: includes/class-settings.php:690
+msgid "AJAX filter: page area to refresh"
+msgstr ""
+
+#: includes/class-settings.php:690
+msgid "CSS selector, for example #main. Leave empty to detect it. If nothing matches, filters reload the page."
+msgstr ""
+
+#: includes/class-settings.php:694
+msgid "Data and debugging"
+msgstr ""
+
+#: includes/class-settings.php:696
+msgid "Keep settings and swatch designs when the plugin is deleted"
+msgstr ""
+
+#: includes/class-settings.php:697
+msgid "Debug log"
+msgstr ""
+
+#: includes/class-settings.php:697
+msgid "Writes to WooCommerce > Status > Logs. Customer data is never logged."
+msgstr ""
+
+#: includes/class-term-meta.php:30
+msgid "Colors"
+msgstr ""
+
+#: includes/class-term-meta.php:34
+msgid "One color for a plain swatch, two for dual color, three or more for multicolor."
+msgstr ""
+
+#: includes/class-term-meta.php:38
+msgid "With several colors"
+msgstr ""
+
+#: includes/class-term-meta.php:41
+msgid "Split into solid segments"
+msgstr ""
+
+#: includes/class-term-meta.php:42
+msgid "Blend as a gradient"
+msgstr ""
+
+#: includes/class-term-meta.php:46
+msgid "Color angle (degrees)"
+msgstr ""
+
+#: includes/class-term-meta.php:48
+msgid "Custom label"
+msgstr ""
+
+#: includes/class-term-meta.php:48
+msgid "Shown instead of the term name on swatches. The term itself does not change."
+msgstr ""
+
+#: includes/class-term-meta.php:49
+msgid "Tooltip text"
+msgstr ""
+
+#: includes/class-term-meta.php:50
+msgid "Tooltip image"
+msgstr ""
+
+#. translators: 1: attribute name, 2: setting key.
+#: includes/class-tools.php:61
+#, php-format
+msgid "%1$s: the saved value of \"%2$s\" is not valid."
+msgstr ""
+
+#. translators: %s: attribute name.
+#: includes/class-tools.php:66
+#, php-format
+msgid "%s: no swatch type chosen, the default is used."
+msgstr ""
+
+#. translators: %s: attribute name.
+#: includes/class-tools.php:69
+#, php-format
+msgid "%s: the attribute has no terms."
+msgstr ""
+
+#. translators: %s: attribute and term name.
+#: includes/class-tools.php:84
+#, php-format
+msgid "%s: no image chosen."
+msgstr ""
+
+#. translators: 1: attribute and term name, 2: attachment ID.
+#: includes/class-tools.php:89
+#, php-format
+msgid "%1$s: image #%2$d was deleted or is not an image."
+msgstr ""
+
+#. translators: %s: attribute and term name.
+#: includes/class-tools.php:95
+#, php-format
+msgid "%s: no color chosen."
+msgstr ""
+
+#. translators: 1: attribute and term name, 2: color value.
+#: includes/class-tools.php:101
+#, php-format
+msgid "%1$s: \"%2$s\" is not a valid HEX color."
+msgstr ""
+
+#: includes/class-tools.php:155
+msgid "This is not a settings file of this plugin. Nothing was changed."
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:22
+msgid "Yes"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:23
+msgid "No"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:27
+#: assets/js/filter-block.js:13
+msgid "Filter products by attribute with color, image and label swatches."
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:33
+msgid "Filter by"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:34
+#: assets/js/filter-block.js:59
+msgid "Title"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:39
+msgid "Attribute"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:45
+#: assets/js/filter-block.js:49
+msgid "When several options are active"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:47
+#: assets/js/filter-block.js:52
+msgid "Products must have all of them (AND)"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:48
+#: assets/js/filter-block.js:53
+msgid "Products may have any of them (OR)"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:54
+#: assets/js/filter-block.js:60
+msgid "Update products without reloading the page"
+msgstr ""
+
+#: widgets/class-swatch-filter-widget.php:60
+#: assets/js/filter-block.js:61
+msgid "Show product counts"
+msgstr ""
+
+#: assets/js/filter-block.js:31
+msgid "Filter settings"
+msgstr ""
+
+#: assets/js/filter-block.js:33
+msgid "Attributes"
+msgstr ""
+
+#: assets/js/filter-block.js:72
+msgid "Choose at least one attribute in the block settings."
+msgstr ""

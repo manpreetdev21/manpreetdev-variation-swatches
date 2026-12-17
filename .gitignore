@@ -1,0 +1,26 @@
+# Dependencies and test tools
+/node_modules/
+/vendor/
+/test-results/
+/playwright-report/
+.phpunit.result.cache
+.phpcs-cache
+
+# Builds
+*.zip
+/build/
+/dist/
+
+# Logs and local settings
+*.log
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

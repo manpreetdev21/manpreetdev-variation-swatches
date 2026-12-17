@@ -1,0 +1,421 @@
+/* Admin screens of ManpreetDev Variation Swatches. */
+
+.mdvs-admin {
+	max-width: 1320px;
+}
+
+.mdvs-version {
+	margin-left: 4px;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.mdvs-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 4px;
+	margin: 16px 0 20px;
+	border-bottom: 1px solid #c3c4c7;
+}
+
+.mdvs-tabs a {
+	padding: 10px 12px;
+	border-bottom: 3px solid transparent;
+	color: #1d2327;
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.mdvs-tabs a:hover {
+	border-color: #c3c4c7;
+}
+
+.mdvs-tabs a.is-active {
+	border-color: var( --wp-admin-theme-color, #2271b1 );
+	font-weight: 600;
+}
+
+.mdvs-layout.has-preview {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) 380px;
+	gap: 20px;
+	align-items: start;
+}
+
+.mdvs-card,
+.mdvs-preview {
+	margin: 0 0 20px;
+	padding: 4px 24px 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.mdvs-card h2,
+.mdvs-preview h2 {
+	margin: 18px 0 6px;
+	font-size: 16px;
+}
+
+.mdvs-intro {
+	max-width: 70ch;
+	margin-top: 0;
+	color: #50575e;
+}
+
+/* ---------- Rows ---------- */
+
+.mdvs-row {
+	display: grid;
+	grid-template-columns: minmax( 180px, 280px ) minmax( 0, 1fr );
+	gap: 4px 24px;
+	align-items: start;
+	padding: 12px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.mdvs-label {
+	padding-top: 5px;
+	font-weight: 600;
+}
+
+.mdvs-control .description {
+	max-width: 60ch;
+	margin: 6px 0 0;
+}
+
+.mdvs-control select,
+.mdvs-control .regular-text {
+	width: 100%;
+	max-width: 340px;
+}
+
+.mdvs-control input[type="number"] {
+	width: 100px;
+}
+
+.mdvs-checks {
+	display: grid;
+	gap: 8px;
+	padding-top: 5px;
+}
+
+.mdvs-save {
+	position: sticky;
+	bottom: 0;
+	z-index: 5;
+	padding: 12px 0;
+	background: #f0f0f1;
+}
+
+/* ---------- Toggle ---------- */
+
+.mdvs-toggle {
+	position: relative;
+	display: inline-block;
+	width: 40px;
+	height: 22px;
+	margin-top: 4px;
+}
+
+.mdvs-toggle input[type="checkbox"] {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.mdvs-toggle span {
+	position: absolute;
+	inset: 0;
+	border-radius: 11px;
+	background: #787c82;
+	transition: background 0.15s;
+}
+
+.mdvs-toggle span::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 0.15s;
+}
+
+.mdvs-toggle input:checked + span {
+	background: var( --wp-admin-theme-color, #2271b1 );
+}
+
+.mdvs-toggle input:checked + span::after {
+	transform: translateX( 18px );
+}
+
+.mdvs-toggle input:focus-visible + span {
+	outline: 2px solid var( --wp-admin-theme-color, #2271b1 );
+	outline-offset: 2px;
+}
+
+/* ---------- Colors and images ---------- */
+
+.mdvs-color-row {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 8px;
+}
+
+.mdvs-color-row .wp-picker-container {
+	margin: 0;
+}
+
+.mdvs-image {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+/* Checkerboard, so transparent images stay visible. */
+.mdvs-image img {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: repeating-conic-gradient( #e5e5e5 0% 25%, #fff 0% 50% ) 0 / 14px 14px;
+	object-fit: contain;
+}
+
+.mdvs-image [hidden] {
+	display: none;
+}
+
+/* ---------- Preview ---------- */
+
+.mdvs-preview {
+	position: sticky;
+	top: 46px;
+}
+
+.mdvs-preview h3 {
+	margin: 16px 0 8px;
+	font-size: 13px;
+}
+
+.mdvs-preview .mdvs-tip {
+	position: relative;
+	z-index: 0;
+}
+
+/* ---------- Dashboard and tools ---------- */
+
+.mdvs-stats {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 170px, 1fr ) );
+	margin-bottom: 20px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.mdvs-stat {
+	padding: 18px 20px;
+}
+
+.mdvs-stat strong {
+	display: block;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.mdvs-stat span {
+	color: #50575e;
+}
+
+.mdvs-columns {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( min( 100%, 420px ), 1fr ) );
+	gap: 0 20px;
+	align-items: start;
+}
+
+.mdvs-steps li {
+	margin-bottom: 10px;
+	font-size: 14px;
+}
+
+.mdvs-facts th {
+	padding: 6px 24px 6px 0;
+	text-align: left;
+}
+
+.mdvs-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mdvs-import {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-top: 16px;
+}
+
+.mdvs-admin .button.mdvs-danger {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+.mdvs-issues {
+	padding-left: 20px;
+	list-style: disc;
+}
+
+.mdvs-docs {
+	max-width: 80ch;
+}
+
+.mdvs-docs h3 {
+	margin-top: 1.6em;
+}
+
+.mdvs-docs li,
+.mdvs-docs p {
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+/* ---------- Attribute and term forms ---------- */
+
+.mdvs-form-field .mdvs-label {
+	display: block;
+	padding: 0 0 4px;
+}
+
+.form-field.mdvs-form-field .wp-picker-container input[type="text"].wp-color-picker {
+	width: 80px;
+}
+
+.mdvs-heading th,
+.mdvs-note-cell {
+	padding: 10px 0 !important;
+}
+
+.column-mdvs {
+	width: 60px;
+}
+
+/* ---------- Product panel ---------- */
+
+.mdvs-product-body {
+	padding: 4px 16px 16px;
+}
+
+/* WooCommerce floats and narrows everything inside option panels. */
+#mdvs_product_data :is( label, legend ) {
+	float: none;
+	width: auto;
+	margin: 0;
+}
+
+#mdvs_product_data .mdvs-row {
+	grid-template-columns: minmax( 140px, 220px ) minmax( 0, 1fr );
+}
+
+#mdvs_product_data .mdvs-toggle {
+	width: 40px;
+	margin-top: 4px;
+}
+
+#mdvs_product_data .mdvs-toggle input[type="checkbox"] {
+	width: 100%;
+	height: 100%;
+}
+
+#mdvs_product_data :is( select, .regular-text ) {
+	float: none;
+	width: 100%;
+	max-width: 300px;
+}
+
+#mdvs_product_data .description {
+	display: block;
+	clear: both;
+	padding: 0;
+}
+
+.mdvs-box-details,
+.mdvs-option {
+	margin: 10px 0 0;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.mdvs-box-details > summary,
+.mdvs-option > summary {
+	padding: 10px 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.mdvs-option > summary {
+	padding-block: 7px;
+	font-weight: 400;
+}
+
+.mdvs-box-details > :not( summary ),
+.mdvs-option > :not( summary ) {
+	margin-inline: 12px;
+}
+
+.mdvs-box-details > .mdvs-option:last-child {
+	margin-bottom: 12px;
+}
+
+.mdvs-tag {
+	margin-left: 6px;
+	padding: 1px 8px;
+	border-radius: 9px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.mdvs-tag.is-changed {
+	background: #fcf0d4;
+	color: #6e4e00;
+}
+
+.mdvs-stale {
+	margin: 12px 16px 0;
+	padding: 8px 12px !important;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+@media ( max-width: 1100px ) {
+	.mdvs-layout.has-preview {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
+	.mdvs-preview {
+		position: static;
+		order: -1;
+	}
+}
+
+@media ( max-width: 782px ) {
+	.mdvs-row,
+	#mdvs_product_data .mdvs-row {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+}
