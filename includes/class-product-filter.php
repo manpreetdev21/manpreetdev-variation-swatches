@@ -207,12 +207,54 @@ final class Product_Filter {
 		if ( ! class_exists( Filterer::class ) ) {
 			return null;
 		}
+		$add_or_filters = static fn( $query ) => self::or_filters( $query, $taxonomy );
+		add_filter( 'woocommerce_get_filtered_term_product_counts_query', $add_or_filters );
 		try {
 			return wc_get_container()->get( Filterer::class )->get_filtered_term_product_counts( $term_ids, $taxonomy, 'or' === $query_type ? 'or' : 'and' );
 		} catch ( \Throwable $e ) {
 			Logger::log( 'Filter counts are unavailable: ' . $e->getMessage(), array( 'taxonomy' => $taxonomy ) );
 			return null;
+		} finally {
+			remove_filter( 'woocommerce_get_filtered_term_product_counts_query', $add_or_filters );
 		}
+	}
+
+	/**
+	 * With the attributes lookup table, WooCommerce counts apply the AND filters of other attributes but not their
+	 * OR filters, so an option could promise products that a click does not show. Add those OR filters the way the
+	 * WooCommerce product query applies them. Without the table, the tax query already holds every filter.
+	 *
+	 * @param array  $query    SQL parts of the WooCommerce count query.
+	 * @param string $taxonomy Taxonomy being counted.
+	 * @return array
+	 */
+	private static function or_filters( $query, $taxonomy ) {
+		$filterer = wc_get_container()->get( Filterer::class );
+		if ( ! is_array( $query ) || ! $filterer->filtering_via_lookup_table_is_active() ) {
+			return $query;
+		}
+		$table = wc_get_container()->get( \Automattic\WooCommerce\Internal\ProductAttributesLookup\LookupDataStore::class )->get_lookup_table_name();
+		// phpcs:ignore WooCommerce.Commenting.CommentHooks -- WooCommerce core filter, used with the same default as WooCommerce.
+		$stock = apply_filters( 'woocommerce_product_attributes_filterer_hide_out_of_stock', 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) ? ' AND in_stock = 1' : '';
+
+		foreach ( WC_Query::get_layered_nav_chosen_attributes() as $other => $data ) {
+			if ( $other === $taxonomy || 'or' !== $data['query_type'] ) {
+				continue;
+			}
+			$ids = get_terms(
+				array(
+					'taxonomy'   => $other,
+					'slug'       => $data['terms'],
+					'fields'     => 'ids',
+					'hide_empty' => false,
+				)
+			);
+			if ( ! is_array( $ids ) || ! $ids ) {
+				continue;
+			}
+			$query['where'] .= " AND product_or_parent_id IN ( SELECT product_or_parent_id FROM ( SELECT product_or_parent_id FROM {$table} WHERE term_id IN (" . implode( ',', array_map( 'absint', $ids ) ) . "){$stock} ) temp )";
+		}
+		return $query;
 	}
 
 	/**
