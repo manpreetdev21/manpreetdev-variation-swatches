@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name:          ManpreetDev Variation Swatches for WooCommerce
+ * Plugin URI:           https://github.com/manpreetdev21/manpreetdev-variation-swatches
  * Description:          Color, image, label, radio and image + text swatches for WooCommerce products, shop pages, cart, orders and filters. Every feature is free.
  * Version:              1.0.0
  * Author:               Manpreet Singh
