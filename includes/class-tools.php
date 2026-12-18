@@ -207,7 +207,9 @@ final class Tools {
 	 */
 	public static function debug_info() {
 		$theme = wp_get_theme();
-		$hpos  = class_exists( \Automattic\WooCommerce\Utilities\OrderUtil::class ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+		$hpos     = class_exists( \Automattic\WooCommerce\Utilities\OrderUtil::class ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+		$defaults = wp_list_pluck( Settings::fields(), 'default' );
+		$changed  = array_filter( Settings::all(), static fn( $value, $key ) => ( $defaults[ $key ] ?? null ) !== $value, ARRAY_FILTER_USE_BOTH );
 		return array(
 			'Plugin'                => MDVS_VERSION,
 			'WordPress'             => get_bloginfo( 'version' ),
@@ -218,7 +220,7 @@ final class Tools {
 			'Hide out of stock'     => (string) get_option( 'woocommerce_hide_out_of_stock_items', 'no' ),
 			'Other swatch plugins'  => implode( ', ', Plugin::conflicts() ) ? implode( ', ', Plugin::conflicts() ) : 'none',
 			'Template overrides'    => locate_template( array( 'woocommerce/single-product/add-to-cart/variable.php', 'woocommerce/swatches.php' ) ) ? 'yes' : 'no',
-			'Changed settings'      => (string) wp_json_encode( array_intersect_key( Settings::all(), (array) get_option( Settings::OPTION, array() ) ) ),
+			'Changed settings'      => (string) wp_json_encode( $changed ),
 			'Configured attributes' => (string) wp_json_encode( Attribute_Manager::all() ),
 		);
 	}

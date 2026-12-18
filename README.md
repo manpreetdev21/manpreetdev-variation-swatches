@@ -91,11 +91,8 @@ wp eval-file wp-content/plugins/manpreetdev-variation-swatches/tests/check.php
 | `widgets/` | Filter widget |
 | `assets/` | Scripts, styles, sample image |
 | `languages/` | Translation template |
-| `docs/` | Testing and compatibility report |
 
 ## Known limits
 
 - The WooCommerce **Add to Cart + Options** block draws its own variation picker, so swatches do not appear in it. The standard product form works, including in block themes.
 - Designs of other swatch plugins are not imported.
-
-See [docs/testing-report.md](docs/testing-report.md) for what was tested and what was not.
